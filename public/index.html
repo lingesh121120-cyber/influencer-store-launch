@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influencer Store Launch Guidelines — Vivo Marcom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+/* ===== ROOT VARIABLES ===== */
+:root {
+  --primary: #415FFF;
+  --primary-dark: #2d45e8;
+  --secondary: #6B7CFF;
+  --accent: #00C2FF;
+  --accent2: #7C3AED;
+  --bg: #F8FAFC;
+  --bg-card: rgba(255,255,255,0.9);
+  --bg-nav: rgba(255,255,255,0.95);
+  --text-dark: #0F172A;
+  --text-body: #334155;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
+  --border: rgba(65,95,255,0.12);
+  --shadow: 0 4px 24px rgba(65,95,255,0.08);
+  --shadow-lg: 0 8px 40px rgba(65,95,255,0.14);
+  --shadow-xl: 0 20px 60px rgba(65,95,255,0.18);
+  --nav-width: 260px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --glass: rgba(255,255,255,0.7);
+  --glass-border: rgba(255,255,255,0.5);
+}
+[data-theme="dark"] {
+  --bg: #0A0F1E;
+  --bg-card: rgba(15,23,42,0.9);
+  --bg-nav: rgba(10,15,30,0.97);
+  --text-dark: #F1F5F9;
+  --text-body: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-light: #64748B;
+  --border: rgba(65,95,255,0.2);
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+  --glass: rgba(15,23,42,0.7);
+  --glass-border: rgba(65,95,255,0.15);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-body);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+::selection { background: rgba(65,95,255,0.2); }
+
+/* ===== SCROLL PROGRESS ===== */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  width: 0%; z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ===== LEFT NAVIGATION ===== */
+#sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--nav-width);
+  height: 100vh;
+  background: var(--bg-nav);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 4px 0 24px rgba(65,95,255,0.06);
+}
+.sidebar-logo {
+  background: linear-gradient(135deg, #0A0F1E 0%, #0D1833 60%, #141040 100%);
+  padding: 22px 20px 20px;
+  border-bottom: 1px solid rgba(65,95,255,0.25);
+  position: relative; overflow: hidden;
+}
+.sidebar-logo::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.sidebar-logo::after {
+  content: ''; position: absolute;
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(65,95,255,0.3) 0%, transparent 70%);
+  top: -40px; right: -20px; pointer-events: none;
+}
+.sidebar-logo-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(65,95,255,0.2); border: 1px solid rgba(65,95,255,0.4);
+  color: #a5b4fc; padding: 5px 11px; border-radius: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; position: relative; z-index: 1;
+}
+.sidebar-logo h2 {
+  font-size: 13px; font-weight: 700; color: #ffffff;
+  margin-top: 10px; line-height: 1.4; position: relative; z-index: 1;
+}
+.sidebar-logo p {
+  font-size: 11px; color: rgba(255,255,255,0.4);
+  margin-top: 3px; position: relative; z-index: 1;
+}
+.sidebar-logo-divider {
+  height: 1px; background: rgba(255,255,255,0.08);
+  margin: 12px 0 0; position: relative; z-index: 1;
+}
+
+.nav-section { padding: 14px 14px 4px; }
+.nav-section-label {
+  font-size: 10px; font-weight: 700; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.1em; padding: 0 8px;
+  margin-bottom: 4px; display: block;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  cursor: pointer; transition: all 0.2s;
+  color: var(--text-muted); font-size: 13px; font-weight: 500;
+  text-decoration: none; margin-bottom: 1px;
+  position: relative;
+}
+.nav-item:hover {
+  background: rgba(65,95,255,0.07);
+  color: var(--primary);
+}
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(65,95,255,0.1), rgba(65,95,255,0.04));
+  color: var(--primary); font-weight: 600;
+  border: 1px solid rgba(65,95,255,0.12);
+}
+.nav-item.active::before {
+  content: ''; position: absolute; left: -1px; top: 15%; height: 70%;
+  width: 3px; background: linear-gradient(180deg, var(--primary), var(--accent));
+  border-radius: 0 3px 3px 0;
+}
+.nav-item i { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto; background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 10px; min-width: 20px; text-align: center;
+}
+
+.sidebar-footer {
+  margin-top: auto; padding: 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.theme-toggle {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(65,95,255,0.08); border: none; cursor: pointer;
+  padding: 7px 12px; border-radius: 8px; color: var(--text-muted);
+  font-size: 12px; font-weight: 500; transition: all 0.2s;
+  flex: 1; justify-content: center;
+}
+.theme-toggle:hover { background: rgba(65,95,255,0.15); color: var(--primary); }
+
+/* ===== MAIN CONTENT ===== */
+#main {
+  margin-left: var(--nav-width);
+  flex: 1; min-height: 100vh;
+  transition: margin 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== SEARCH BAR ===== */
+#topbar {
+  position: sticky; top: 0; z-index: 90;
+  background: var(--bg-nav);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.search-wrap {
+  flex: 1; max-width: 480px;
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 9px 14px;
+  transition: all 0.2s;
+}
+.search-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(65,95,255,0.12); }
+.search-wrap input {
+  border: none; background: none; outline: none;
+  font-size: 13px; color: var(--text-dark); font-family: inherit; width: 100%;
+}
+.search-wrap input::placeholder { color: var(--text-light); }
+.topbar-actions { display: flex; gap: 8px; margin-left: auto; }
+.topbar-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--bg-card); cursor: pointer; font-size: 12px;
+  font-weight: 600; color: var(--text-body); transition: all 0.2s;
+  font-family: inherit;
+}
+.topbar-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(65,95,255,0.05); }
+.topbar-btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
+.topbar-btn.primary:hover { background: var(--primary-dark); }
+
+/* ===== PAGE WRAPPER ===== */
+#content { padding: 0 0 80px; }
+
+/* ===== HERO SECTION ===== */
+#hero {
+  position: relative; min-height: 560px;
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0A0F1E 0%, #0D1833 40%, #1a1040 70%, #0A0F1E 100%);
+}
+.hero-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
+.hero-shape {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(65,95,255,0.35) 0%, transparent 70%);
+}
+.hero-shape-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+.hero-shape-2 { width: 400px; height: 400px; bottom: -150px; left: 100px; background: radial-gradient(circle, rgba(0,194,255,0.2) 0%, transparent 70%); }
+.hero-shape-3 { width: 300px; height: 300px; top: 100px; left: 40%; background: radial-gradient(circle, rgba(124,58,237,0.2) 0%, transparent 70%); }
+
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Floating shapes animation */
+.float-shape {
+  position: absolute; border-radius: 50%;
+  animation: floatUp 6s ease-in-out infinite;
+  opacity: 0.15;
+}
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 60px 48px;
+  max-width: 700px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(65,95,255,0.2); border: 1px solid rgba(65,95,255,0.4);
+  color: #a5b4fc; padding: 6px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 24px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-title {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900; color: #ffffff;
+  line-height: 1.1; letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.hero-title span {
+  background: linear-gradient(135deg, var(--accent), #818cf8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+  font-size: 15px; color: rgba(255,255,255,0.6);
+  line-height: 1.7; max-width: 500px; margin-bottom: 32px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero-btns {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  animation: fadeUp 0.6s ease 0.3s both;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  text-decoration: none; border: none;
+  font-family: inherit;
+}
+.hero-btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; box-shadow: 0 8px 24px rgba(65,95,255,0.4);
+}
+.hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(65,95,255,0.5); }
+.hero-btn-outline {
+  background: rgba(255,255,255,0.08);
+  color: white; border: 1.5px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+}
+.hero-btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+
+/* ===== HERO STATS ===== */
+.hero-stats {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+.hero-stat {
+  flex: 1; padding: 20px 24px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-icon {
+  width: 36px; height: 36px;
+  background: rgba(65,95,255,0.15);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: var(--accent); flex-shrink: 0;
+}
+.hero-stat-value { font-size: 16px; font-weight: 800; color: #fff; }
+.hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+/* ===== SECTION STYLES ===== */
+.section { padding: 60px 48px; }
+.section:nth-child(even) .section-bg { background: rgba(65,95,255,0.02); }
+
+.section-header { margin-bottom: 40px; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--primary);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.section-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 20px; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 1px;
+}
+.section-title {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 800; color: var(--text-dark);
+  letter-spacing: -0.02em; line-height: 1.2;
+}
+.section-desc {
+  margin-top: 10px; font-size: 14px;
+  color: var(--text-muted); max-width: 600px; line-height: 1.7;
+}
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(65,95,255,0.25);
+}
+
+/* ===== OVERVIEW CARDS ===== */
+.overview-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.overview-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.overview-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.overview-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+.overview-icon {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, rgba(65,95,255,0.12), rgba(107,124,255,0.08));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: var(--primary); margin-bottom: 16px;
+}
+.overview-card h3 { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.overview-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.overview-card.full { grid-column: span 2; }
+.overview-tag {
+  display: inline-flex; align-items: center;
+  background: rgba(65,95,255,0.08); color: var(--primary);
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 20px; margin-bottom: 10px;
+}
+
+/* ===== PROCESS FLOW ===== */
+#process-flow {
+  position: relative;
+  max-width: 960px; margin: 0 auto;
+}
+.process-center-line {
+  position: absolute; left: 50%; top: 20px; bottom: 20px;
+  width: 2px; transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+  opacity: 0.18; z-index: 0; pointer-events: none;
+}
+.process-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: center;
+  min-height: 72px;
+  position: relative; z-index: 1;
+  margin-bottom: 6px; cursor: pointer;
+}
+.process-row:hover .process-card {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.process-col-center {
+  display: flex; align-items: center; justify-content: center;
+}
+.process-col-empty { }
+.process-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 18px;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--shadow);
+}
+.process-card.active { border-color: var(--primary); background: rgba(65,95,255,0.04); }
+.process-num {
+  font-size: 10px; font-weight: 700; color: var(--primary);
+  letter-spacing: 0.05em; margin-bottom: 3px;
+}
+.process-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.process-owner { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.process-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 12px; font-weight: 800;
+  box-shadow: 0 4px 14px rgba(65,95,255,0.4);
+  transition: all 0.25s; cursor: pointer;
+  flex-shrink: 0;
+}
+.process-dot:hover { transform: scale(1.15); box-shadow: 0 6px 20px rgba(65,95,255,0.5); }
+.process-dot.active {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  box-shadow: 0 0 0 5px rgba(65,95,255,0.15), 0 6px 20px rgba(65,95,255,0.4);
+}
+
+/* ===== SIDE PANEL ===== */
+#side-panel {
+  position: fixed; right: -460px; top: 0;
+  width: 440px; height: 100vh;
+  background: var(--bg-nav);
+  backdrop-filter: blur(30px);
+  border-left: 1px solid var(--border);
+  z-index: 200; overflow-y: auto;
+  transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+  padding: 32px;
+}
+#side-panel.open { right: 0; box-shadow: -20px 0 60px rgba(0,0,0,0.15); }
+.panel-close {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px; background: var(--bg-nav);
+  padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.panel-close-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); transition: all 0.2s;
+}
+.panel-close-btn:hover { background: rgba(65,95,255,0.08); color: var(--primary); }
+.panel-step-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(135deg, rgba(65,95,255,0.12), rgba(107,124,255,0.08));
+  color: var(--primary); padding: 5px 12px; border-radius: 6px;
+  font-size: 12px; font-weight: 700;
+}
+.panel-title { font-size: 22px; font-weight: 800; color: var(--text-dark); line-height: 1.2; margin-bottom: 20px; }
+.panel-section { margin-bottom: 24px; }
+.panel-section-label {
+  font-size: 10px; font-weight: 700; color: var(--text-light);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+}
+.panel-section-value { font-size: 13px; color: var(--text-body); line-height: 1.6; }
+.panel-checklist { display: flex; flex-direction: column; gap: 6px; }
+.panel-check-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; color: var(--text-body);
+}
+.panel-check-icon {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(16,185,129,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--success); flex-shrink: 0; margin-top: 1px;
+}
+.panel-tag {
+  display: inline-flex; align-items: center;
+  background: rgba(65,95,255,0.08); color: var(--primary);
+  font-size: 11px; font-weight: 600; padding: 4px 10px;
+  border-radius: 6px; margin-right: 4px; margin-bottom: 4px;
+}
+
+/* ===== PEOPLE CARDS ===== */
+.people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.people-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  cursor: default; position: relative; overflow: hidden;
+}
+.people-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(65,95,255,0.04), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.people-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); }
+.people-card:hover::after { opacity: 1; }
+.people-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  color: white; margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(65,95,255,0.3);
+}
+.people-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.people-dept {
+  font-size: 11px; color: var(--primary); font-weight: 600;
+  background: rgba(65,95,255,0.08); padding: 3px 10px;
+  border-radius: 20px; margin: 6px 0;
+}
+.people-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ===== ROLES ACCORDION ===== */
+.accordion-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px; overflow: hidden;
+  transition: all 0.3s;
+}
+.accordion-item.open { box-shadow: var(--shadow-lg); border-color: rgba(65,95,255,0.2); }
+.accordion-header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 20px; cursor: pointer;
+  transition: background 0.2s;
+}
+.accordion-header:hover { background: rgba(65,95,255,0.03); }
+.accordion-avatar {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.accordion-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.accordion-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.accordion-chevron {
+  margin-left: auto; color: var(--text-muted);
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.accordion-item.open .accordion-chevron { transform: rotate(180deg); color: var(--primary); }
+.accordion-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+  padding: 0 20px;
+}
+.accordion-item.open .accordion-body { max-height: 600px; padding: 0 20px 20px; }
+.resp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.resp-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: var(--text-body); line-height: 1.5;
+}
+.resp-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(65,95,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); flex-shrink: 0; margin-top: 1px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline-wrap { overflow-x: auto; padding-bottom: 12px; }
+.timeline {
+  display: flex; align-items: flex-start;
+  gap: 0; min-width: 900px; padding: 20px 0 40px;
+  position: relative;
+}
+.timeline::before {
+  content: ''; position: absolute;
+  left: 40px; right: 40px; top: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0.3;
+}
+.timeline-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; text-align: center; position: relative;
+  padding: 0 8px;
+}
+.timeline-dot {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  color: white; margin-bottom: 12px; position: relative; z-index: 1;
+  box-shadow: 0 4px 16px rgba(65,95,255,0.35);
+  transition: all 0.2s;
+}
+.timeline-dot:hover { transform: scale(1.15); }
+.timeline-label { font-size: 12px; font-weight: 700; color: var(--text-dark); line-height: 1.3; }
+.timeline-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.timeline-phase {
+  position: absolute; bottom: -24px;
+  font-size: 10px; font-weight: 600; color: var(--primary);
+  background: rgba(65,95,255,0.08); padding: 2px 8px; border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* ===== CHECKLIST ===== */
+.checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.checklist-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 12px;
+  cursor: pointer; transition: all 0.25s;
+  user-select: none;
+}
+.checklist-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(65,95,255,0.2); }
+.checklist-card.checked { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.04); }
+.check-box {
+  width: 22px; height: 22px; border-radius: 6px;
+  border: 2px solid var(--border); display: flex;
+  align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s; margin-top: 1px;
+}
+.checklist-card.checked .check-box {
+  background: var(--success); border-color: var(--success); color: white;
+}
+.check-label { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+.check-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* ===== WORKFLOW ===== */
+.workflow {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 0; max-width: 600px; margin: 0 auto;
+}
+.workflow-item {
+  display: flex; flex-direction: column; align-items: center; width: 100%;
+}
+.workflow-node {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 24px; width: 100%; max-width: 500px;
+  transition: all 0.25s;
+}
+.workflow-node:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateX(4px); }
+.workflow-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.workflow-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.workflow-role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.workflow-arrow {
+  display: flex; flex-direction: column; align-items: center;
+  height: 32px; justify-content: center; color: var(--text-light);
+}
+.workflow-arrow-line {
+  width: 2px; flex: 1;
+  background: linear-gradient(180deg, var(--primary), var(--accent)); opacity: 0.3;
+}
+
+/* ===== DOCUMENTS GRID ===== */
+.docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.doc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px; display: flex; flex-direction: column;
+  align-items: flex-start; gap: 12px;
+  transition: all 0.25s; cursor: default;
+}
+.doc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(65,95,255,0.2); }
+.doc-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(65,95,255,0.12), rgba(107,124,255,0.08));
+  display: flex; align-items: center; justify-content: center; color: var(--primary);
+}
+.doc-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.doc-status {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: 20px; margin-top: auto;
+}
+.doc-status.required { background: rgba(65,95,255,0.08); color: var(--primary); }
+.doc-status.evidence { background: rgba(16,185,129,0.08); color: var(--success); }
+
+/* ===== BEST PRACTICES ===== */
+.bp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.bp-card {
+  border-radius: var(--radius); padding: 28px; overflow: hidden; position: relative;
+}
+.bp-card.dos { background: rgba(16,185,129,0.06); border: 1.5px solid rgba(16,185,129,0.2); }
+.bp-card.donts { background: rgba(239,68,68,0.06); border: 1.5px solid rgba(239,68,68,0.2); }
+.bp-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.bp-badge {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.bp-card.dos .bp-badge { background: rgba(16,185,129,0.15); }
+.bp-card.donts .bp-badge { background: rgba(239,68,68,0.15); }
+.bp-title { font-size: 16px; font-weight: 800; }
+.bp-card.dos .bp-title { color: var(--success); }
+.bp-card.donts .bp-title { color: var(--danger); }
+.bp-list { display: flex; flex-direction: column; gap: 10px; }
+.bp-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-body); line-height: 1.5; }
+.bp-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.bp-card.dos .bp-dot { background: rgba(16,185,129,0.15); color: var(--success); }
+.bp-card.donts .bp-dot { background: rgba(239,68,68,0.12); color: var(--danger); }
+
+/* ===== CONTACTS ===== */
+.contacts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.contact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px; transition: all 0.3s;
+}
+.contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: rgba(65,95,255,0.2); }
+.contact-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px; font-weight: 800; font-size: 18px; color: white;
+}
+.contact-name { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.contact-dept { font-size: 11px; color: var(--primary); font-weight: 600; margin: 4px 0 8px; }
+.contact-resp { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px; }
+.contact-info {
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(65,95,255,0.06); border-radius: 6px; padding: 7px 10px;
+  font-size: 12px; color: var(--text-muted);
+}
+
+/* ===== BACK TO TOP ===== */
+#back-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--primary); color: white;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(65,95,255,0.4);
+  opacity: 0; transform: translateY(20px);
+  transition: all 0.3s; z-index: 80; border: none;
+}
+#back-top.visible { opacity: 1; transform: translateY(0); }
+#back-top:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(65,95,255,0.5); }
+
+/* ===== OVERLAY ===== */
+#overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px); z-index: 150;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+#overlay.visible { opacity: 1; pointer-events: all; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.animate-in.delay-1 { transition-delay: 0.1s; }
+.animate-in.delay-2 { transition-delay: 0.2s; }
+.animate-in.delay-3 { transition-delay: 0.3s; }
+.animate-in.delay-4 { transition-delay: 0.4s; }
+.animate-in.delay-5 { transition-delay: 0.5s; }
+
+/* Pulse animation for process nodes */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(65,95,255,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(65,95,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(65,95,255,0); }
+}
+
+/* ===== SEARCH HIGHLIGHT ===== */
+.search-highlight { background: rgba(255,200,0,0.3); border-radius: 2px; }
+
+/* ===== DIVIDER ===== */
+.section-divider {
+  height: 1px; background: var(--border);
+  margin: 0 48px;
+}
+
+/* ===== MOBILE NAV TOGGLE ===== */
+#nav-toggle {
+  display: none; position: fixed; top: 12px; left: 12px;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--primary); color: white;
+  align-items: center; justify-content: center;
+  cursor: pointer; z-index: 110; border: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  :root { --nav-width: 220px; }
+  .section { padding: 48px 32px; }
+  .people-grid { grid-template-columns: repeat(2, 1fr); }
+  .checklist-grid { grid-template-columns: repeat(2, 1fr); }
+  .docs-grid { grid-template-columns: repeat(2, 1fr); }
+  .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.mobile-open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #nav-toggle { display: flex; }
+  .section { padding: 40px 20px; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .overview-card.full { grid-column: span 1; }
+  .people-grid { grid-template-columns: 1fr 1fr; }
+  .checklist-grid { grid-template-columns: 1fr 1fr; }
+  .bp-grid { grid-template-columns: 1fr; }
+  .docs-grid { grid-template-columns: repeat(2, 1fr); }
+  .contacts-grid { grid-template-columns: 1fr 1fr; }
+  .hero-device { display: none; }
+  .hero-stats { flex-wrap: wrap; }
+  .hero-stat { min-width: 50%; }
+  #side-panel { width: 100%; right: -100%; }
+  #topbar { padding: 10px 20px; }
+}
+@media (max-width: 480px) {
+  .people-grid { grid-template-columns: 1fr; }
+  .checklist-grid { grid-template-columns: 1fr; }
+  .docs-grid { grid-template-columns: 1fr; }
+  .contacts-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.animate-in.revealed { opacity: 1; transform: translateY(0); }
+
+/* ===== SECTION SCROLL OFFSET (for sticky topbar) ===== */
+section[id] { scroll-margin-top: 60px; }
+
+
+/* ===== FULLSCREEN MODE ===== */
+body.fullscreen-mode #sidebar,
+body.fullscreen-mode #topbar { display: none !important; }
+body.fullscreen-mode #main { margin-left: 0 !important; }
+
+/* ===== PRINT ===== */
+@media print {
+  #sidebar, #topbar, #back-top, #side-panel, #overlay, #scroll-progress { display: none !important; }
+  #main { margin-left: 0 !important; }
+  .section { page-break-inside: avoid; }
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Progress bar */
+.completion-bar { height: 6px; border-radius: 3px; background: rgba(65,95,255,0.1); overflow: hidden; }
+.completion-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Version pill */
+.version-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(65,95,255,0.08); color: var(--primary);
+  border: 1px solid rgba(65,95,255,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(16,185,129,0.1); color: var(--success);
+  border: 1px solid rgba(16,185,129,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+.status-pill::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success); animation: pulse-ring 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Overlay -->
+<div id="overlay" onclick="closePanel()"></div>
+
+<!-- Mobile Nav Toggle -->
+<button id="nav-toggle" onclick="toggleMobileNav()">
+  <i data-lucide="menu" style="width:20px;height:20px"></i>
+</button>
+
+<!-- ===== LEFT SIDEBAR ===== -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-badge">
+      <i data-lucide="zap" style="width:11px;height:11px"></i>
+      Vivo Marcom
+    </div>
+    <h2>Influencer Store Launch</h2>
+    <p>SOP & Guidelines v2.0</p>
+    <div class="sidebar-logo-divider"></div>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-section-label">Overview</span>
+    <a class="nav-item active" href="#hero" onclick="setActive(this)">
+      <i data-lucide="home" style="width:16px;height:16px"></i>
+      Dashboard
+    </a>
+    <a class="nav-item" href="#overview" onclick="setActive(this)">
+      <i data-lucide="layers" style="width:16px;height:16px"></i>
+      Overview
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-section-label">People</span>
+    <a class="nav-item" href="#people" onclick="setActive(this)">
+      <i data-lucide="users" style="width:16px;height:16px"></i>
+      People Involved
+    </a>
+    <a class="nav-item" href="#roles" onclick="setActive(this)">
+      <i data-lucide="briefcase" style="width:16px;height:16px"></i>
+      Roles & Responsibilities
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-section-label">Process</span>
+    <a class="nav-item" href="#process" onclick="setActive(this)">
+      <i data-lucide="git-branch" style="width:16px;height:16px"></i>
+      Process Flow
+    </a>
+  </div>
+
+  <div class="nav-section">
+    <span class="nav-section-label">Execution</span>
+    <a class="nav-item" href="#bestpractices" onclick="setActive(this)">
+      <i data-lucide="shield-check" style="width:16px;height:16px"></i>
+      Best Practices
+    </a>
+    <a class="nav-item" href="#contacts" onclick="setActive(this)">
+      <i data-lucide="contact" style="width:16px;height:16px"></i>
+      Contact Matrix
+    </a>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <i data-lucide="moon" id="theme-icon" style="width:14px;height:14px"></i>
+      <span id="theme-label">Dark Mode</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div id="main">
+
+  <!-- TOP BAR -->
+  <div id="topbar">
+    <div class="search-wrap">
+      <i data-lucide="search" style="width:16px;height:16px;color:var(--text-light)"></i>
+      <input type="text" id="search-input" placeholder="Search sections, roles, tasks..." oninput="handleSearch(this.value)">
+      <kbd style="font-size:10px;background:var(--border);padding:2px 6px;border-radius:4px;color:var(--text-muted)">⌘K</kbd>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="window.print()">
+        <i data-lucide="printer" style="width:14px;height:14px"></i>
+        Print
+      </button>
+      <button class="topbar-btn" id="fullscreen-btn" onclick="toggleFullscreen()">
+        <i data-lucide="maximize" id="fullscreen-icon" style="width:14px;height:14px"></i>
+        Fullscreen
+      </button>
+<button class="topbar-btn primary" onclick="exportPDF()">
+        <i data-lucide="download" style="width:14px;height:14px"></i>
+        Export PDF
+      </button>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ===== HERO ===== -->
+    <section id="hero">
+      <div class="hero-bg-shapes">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+        <div class="hero-grid"></div>
+        <div class="float-shape" style="width:80px;height:80px;background:rgba(65,95,255,0.15);top:20%;left:30%;animation-delay:0s"></div>
+        <div class="float-shape" style="width:40px;height:40px;background:rgba(0,194,255,0.2);top:60%;left:60%;animation-delay:2s;animation-duration:8s"></div>
+        <div class="float-shape" style="width:60px;height:60px;background:rgba(124,58,237,0.15);top:40%;left:20%;animation-delay:4s;animation-duration:7s"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <i data-lucide="zap" style="width:11px;height:11px"></i>
+          Vivo Marcom — Standard Operating Procedure
+        </div>
+        <h1 class="hero-title">
+          Influencer<br>
+          <span>Store Launch</span><br>
+          Guidelines
+        </h1>
+        <p class="hero-subtitle">
+          A premium SOP for executing high-impact influencer-led store launch activations — from campaign planning through content closure.
+        </p>
+        <div class="hero-btns">
+          <a href="#process" class="hero-btn hero-btn-primary">
+            <i data-lucide="git-branch" style="width:16px;height:16px"></i>
+            View Process Flow
+          </a>
+          <a href="#overview" class="hero-btn hero-btn-outline">
+            <i data-lucide="book-open" style="width:16px;height:16px"></i>
+            Explore SOP
+          </a>
+        </div>
+      </div>
+
+
+<!-- Stats Bar -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="file-check" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="hero-stat-value">v2.0</div>
+            <div class="hero-stat-label">Current Version</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="building-2" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="hero-stat-value">Marcom</div>
+            <div class="hero-stat-label">Department</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="user-check" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="hero-stat-value">Offline Exec.</div>
+            <div class="hero-stat-label">Document Owner</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="shield-check" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="hero-stat-value" style="display:flex;align-items:center;gap:6px">
+              <span class="status-pill" style="font-size:10px">Approved</span>
+            </div>
+            <div class="hero-stat-label">Approval Status</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="calendar" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="hero-stat-value">Jul 2025</div>
+            <div class="hero-stat-label">Last Updated</div>
+          </div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-icon"><i data-lucide="bar-chart-2" style="width:16px;height:16px"></i></div>
+          <div>
+            <div class="completion-bar" style="width:120px;margin-bottom:4px">
+              <div class="completion-fill" data-width="100" style="width:0%"></div>
+            </div>
+            <div class="hero-stat-label">Completion: 100%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section id="overview" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 01</div>
+        <h2 class="section-title">Overview</h2>
+        <p class="section-desc">Understanding the purpose, objective, and business impact of the Influencer Store Launch program.</p>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-card animate-in">
+          <div class="overview-tag">Purpose</div>
+          <div class="overview-icon"><i data-lucide="target" style="width:22px;height:22px"></i></div>
+          <h3>Program Purpose</h3>
+          <p>A special in-store activation where selected influencers participate in the product launch to enhance customer engagement and create a memorable, shareable launch experience.</p>
+        </div>
+        <div class="overview-card animate-in delay-1">
+          <div class="overview-tag">Objective</div>
+          <div class="overview-icon" style="background:linear-gradient(135deg,rgba(0,194,255,0.12),rgba(0,194,255,0.06));color:var(--accent)"><i data-lucide="trending-up" style="width:22px;height:22px"></i></div>
+          <h3>Business Objective</h3>
+          <p>Drive footfall, boost pre-book conversions, amplify social media reach, and create organic content that strengthens the Vivo brand at the retail level.</p>
+        </div>
+        <div class="overview-card animate-in delay-2">
+          <div class="overview-tag">Activities</div>
+          <div class="overview-icon" style="background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(124,58,237,0.06));color:var(--accent2)"><i data-lucide="activity" style="width:22px;height:22px"></i></div>
+          <h3>Core Activities</h3>
+          <p>Influencer greets customers · Ceremonial cake-cutting · Smartphone handover to pre-booked consumers · Photo &amp; selfie sessions · Reels creation for social media.</p>
+        </div>
+        <div class="overview-card animate-in delay-3">
+          <div class="overview-tag">Expected Outcome</div>
+          <div class="overview-icon" style="background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(16,185,129,0.06));color:var(--success)"><i data-lucide="star" style="width:22px;height:22px"></i></div>
+          <h3>Expected Outcome</h3>
+          <p>Enhanced launch excitement · Strengthened customer experience · High-quality reels and content for social amplification · Measurable brand engagement.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== PEOPLE ===== -->
+    <section id="people" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 02</div>
+        <h2 class="section-title">People Involved</h2>
+        <p class="section-desc">Key stakeholders responsible for delivering the Influencer Store Launch.</p>
+      </div>
+      <div class="people-grid">
+        <div class="people-card animate-in">
+          <div class="people-avatar"><i data-lucide="briefcase" style="width:28px;height:28px"></i></div>
+          <div class="people-name">Offline Executive</div>
+          <div class="people-dept">Marcom</div>
+          <div class="people-desc">Overall owner &amp; coordinator of the launch activity. Drives end-to-end execution.</div>
+        </div>
+        <div class="people-card animate-in delay-1">
+          <div class="people-avatar" style="background:linear-gradient(135deg,var(--accent),#0099cc)"><i data-lucide="megaphone" style="width:28px;height:28px"></i></div>
+          <div class="people-name">PR Executive</div>
+          <div class="people-dept">Marcom</div>
+          <div class="people-desc">Sources &amp; manages influencers. Ensures all social deliverables are completed on time.</div>
+        </div>
+        <div class="people-card animate-in delay-2">
+          <div class="people-avatar" style="background:linear-gradient(135deg,var(--accent2),#9f6ef5)"><i data-lucide="palette" style="width:28px;height:28px"></i></div>
+          <div class="people-name">TN Designer</div>
+          <div class="people-dept">Creative / Design</div>
+          <div class="people-desc">Creates all campaign creatives including standees, backdrops, and social media assets.</div>
+        </div>
+        <div class="people-card animate-in delay-3">
+          <div class="people-avatar" style="background:linear-gradient(135deg,var(--success),#059669)"><i data-lucide="map-pin" style="width:28px;height:28px"></i></div>
+          <div class="people-name">Branch Marketing Executive</div>
+          <div class="people-dept">Field / Branch</div>
+          <div class="people-desc">On-ground coordinator. Manages store readiness, branding setup, and live event execution.</div>
+        </div>
+        <div class="people-card animate-in delay-4">
+          <div class="people-avatar" style="background:linear-gradient(135deg,var(--warning),#d97706)"><i data-lucide="handshake" style="width:28px;height:28px"></i></div>
+          <div class="people-name">Key Account Manager</div>
+          <div class="people-dept">Trade / KAM</div>
+          <div class="people-desc">Secures trade partner approval and ensures store management is fully briefed and committed.</div>
+        </div>
+        <div class="people-card animate-in delay-5">
+          <div class="people-avatar" style="background:linear-gradient(135deg,#64748b,#475569)"><i data-lucide="camera" style="width:28px;height:28px"></i></div>
+          <div class="people-name">Vendor / Agency</div>
+          <div class="people-dept">External / Vendor</div>
+          <div class="people-desc">Handles event shoot. Delivers final reels in required aspect ratio within agreed timelines.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== ROLES & RESPONSIBILITIES ===== -->
+    <section id="roles" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 03</div>
+        <h2 class="section-title">Roles &amp; Responsibilities</h2>
+        <p class="section-desc">Expand each stakeholder to view their detailed responsibilities and accountabilities.</p>
+      </div>
+      <div id="roles-accordion"></div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== PROCESS FLOW ===== -->
+    <section id="process" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 04</div>
+        <h2 class="section-title">Process Flow</h2>
+        <p class="section-desc">Click any step to view detailed responsibilities, inputs, outputs, and checklists.</p>
+      </div>
+      <div id="process-flow">
+        <!-- Nodes populated by JS -->
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== BEST PRACTICES ===== -->
+    <section id="bestpractices" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 05</div>
+        <h2 class="section-title">Best Practices</h2>
+        <p class="section-desc">Follow these guidelines to ensure every launch is executed flawlessly.</p>
+      </div>
+      <div class="bp-grid">
+        <div class="bp-card dos">
+          <div class="bp-header">
+            <div class="bp-badge">✅</div>
+            <div class="bp-title">Do's</div>
+          </div>
+          <div class="bp-list" id="dos-list"></div>
+        </div>
+        <div class="bp-card donts">
+          <div class="bp-header">
+            <div class="bp-badge">❌</div>
+            <div class="bp-title">Don'ts</div>
+          </div>
+          <div class="bp-list" id="donts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ===== CONTACTS ===== -->
+    <section id="contacts" class="section">
+      <div class="section-header">
+        <div class="section-eyebrow">Section 06</div>
+        <h2 class="section-title">Contact Matrix</h2>
+        <p class="section-desc">Primary points of contact for each functional role in the campaign.</p>
+      </div>
+      <div class="contacts-grid" id="contacts-items"></div>
+    </section>
+
+  </div><!-- end #content -->
+</div><!-- end #main -->
+
+<!-- ===== SIDE PANEL ===== -->
+<div id="side-panel">
+  <div class="panel-close">
+    <span class="panel-step-badge" id="panel-badge">Step 01</span>
+    <button class="panel-close-btn" onclick="closePanel()">
+      <i data-lucide="x" style="width:16px;height:16px"></i>
+    </button>
+  </div>
+  <h2 class="panel-title" id="panel-title">—</h2>
+  <div class="panel-section">
+    <div class="panel-section-label">Purpose</div>
+    <div class="panel-section-value" id="panel-purpose">—</div>
+  </div>
+  <div class="panel-section">
+    <div class="panel-section-label">Owner</div>
+    <div id="panel-owner"></div>
+  </div>
+  <div class="panel-section">
+    <div class="panel-section-label">Inputs</div>
+    <div class="panel-section-value" id="panel-inputs">—</div>
+  </div>
+  <div class="panel-section">
+    <div class="panel-section-label">Outputs</div>
+    <div class="panel-section-value" id="panel-outputs">—</div>
+  </div>
+  <div class="panel-section">
+    <div class="panel-section-label">Checklist</div>
+    <div class="panel-checklist" id="panel-checklist"></div>
+  </div>
+</div>
+
+<!-- Back to Top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i data-lucide="chevron-up" style="width:20px;height:20px"></i>
+</button>
+
+<script>
+// ===== DATA =====
+const processSteps = [
+  {
+    id:1, name:"Campaign Requirement", owner:"Offline Executive",
+    purpose:"Define the campaign brief, budget, objectives, and target audience for the influencer store launch.",
+    inputs:"Marketing calendar, Product launch brief, Budget allocation",
+    outputs:"Approved campaign brief document",
+    checklist:["Campaign brief created","Budget approved","Target audience defined","Launch date confirmed","Store location shortlisted"]
+  },
+  {
+    id:2, name:"Influencer Requirement", owner:"Offline Executive + PR Executive",
+    purpose:"Define the ideal influencer profile including follower range, content style, and audience demographics.",
+    inputs:"Campaign brief, Target audience profile, Budget",
+    outputs:"Influencer requirement brief",
+    checklist:["Follower count range defined","Content category specified","Audience demographics matched","Budget per influencer set","Deliverables outlined"]
+  },
+  {
+    id:3, name:"Influencer Sourcing", owner:"PR Executive",
+    purpose:"Identify and shortlist potential influencers from existing network and new discovery aligned to the brief.",
+    inputs:"Influencer requirement brief",
+    outputs:"Shortlisted influencer profiles list",
+    checklist:["Profiles sourced","Audience authenticity checked","Past content reviewed","Rate card obtained","At least 3 options shortlisted"]
+  },
+  {
+    id:4, name:"Profile Evaluation", owner:"PR Executive + Offline Executive",
+    purpose:"Evaluate shortlisted profiles against campaign requirements — engagement, relevance, and audience fit.",
+    inputs:"Shortlisted profiles, Campaign objectives",
+    outputs:"Evaluated profiles with recommendation",
+    checklist:["Engagement rate verified","Content quality assessed","Brand safety check done","Follower demographics validated","Final recommendation prepared"]
+  },
+  {
+    id:5, name:"Internal Review", owner:"Offline Executive",
+    purpose:"Internal team review of recommended influencer profiles before escalating for management approval.",
+    inputs:"Evaluated profiles, Deliverables list",
+    outputs:"Internally approved influencer shortlist",
+    checklist:["Team alignment achieved","Profile shared with stakeholders","Feedback consolidated","Final profile selected"]
+  },
+  {
+    id:6, name:"Management Approval", owner:"Marketing Manager",
+    purpose:"Obtain formal approval from Marketing Management for the selected influencer and campaign terms.",
+    inputs:"Final shortlist, Deliverables, Budget",
+    outputs:"Written/email approval from management",
+    checklist:["Approval email obtained","Budget sign-off done","Any changes communicated","Confirmation shared with PR team"]
+  },
+  {
+    id:7, name:"Trade Confirmation", owner:"Key Account Manager",
+    purpose:"Secure confirmation and full operational support from the trade partner (store) for the event.",
+    inputs:"Management approval, Event schedule",
+    outputs:"Trade partner confirmation (message/email mandatory)",
+    checklist:["Trade partner briefed","Event date confirmed","Store availability locked","KAM confirmation message received","Store team informed"]
+  },
+  {
+    id:8, name:"Creative Development", owner:"TN Designer",
+    purpose:"Design all campaign creatives — invitations, social assets, standees, backdrop, and cake design.",
+    inputs:"Campaign brief, Brand guidelines, Event details",
+    outputs:"Finalized print-ready and digital creative files",
+    checklist:["Invitation creative done","Backdrop design approved","Standee design finalized","Cake design ready","Social media assets created"]
+  },
+  {
+    id:9, name:"Store Branding", owner:"Branch Marketing Executive + Vendor",
+    purpose:"Install all approved branding materials at the store before the influencer's arrival.",
+    inputs:"Finalized creative files, Store layout",
+    outputs:"Branded store ready for launch",
+    checklist:["Backdrop installed","Standees placed","Lighting tested","Selfie zone set up","Branding materials verified"]
+  },
+  {
+    id:10, name:"Influencer Briefing", owner:"PR Executive",
+    purpose:"Brief the selected influencer on event flow, deliverables, brand guidelines, arrival time, and talking points.",
+    inputs:"Final event schedule, Brand guidelines, Deliverables list",
+    outputs:"Briefed and confirmed influencer",
+    checklist:["Event flow explained","Arrival time confirmed","Deliverables agreed","Brand dos and don'ts shared","Emergency contact shared"]
+  },
+  {
+    id:11, name:"Store Readiness", owner:"Branch Marketing Executive",
+    purpose:"Final pre-event verification — store is fully ready with all logistics, materials, and team in place.",
+    inputs:"Checklist, Branding status, Logistics status",
+    outputs:"Store readiness confirmation",
+    checklist:["Backdrop installed ✓","Sound system tested","Lighting ready","Cake confirmed","Pre-booked customers informed","Team briefed"]
+  },
+  {
+    id:12, name:"Launch Day", owner:"All Stakeholders",
+    purpose:"Execute the influencer store launch as planned — influencer arrives and events begin.",
+    inputs:"Confirmed store, Briefed influencer, All materials ready",
+    outputs:"Live event execution",
+    checklist:["Influencer arrived on time","Store team present","All materials in place","Videographer ready","Event MC briefed"]
+  },
+  {
+    id:13, name:"Customer Engagement", owner:"Branch Marketing Executive + Influencer",
+    purpose:"Influencer interacts with pre-booked customers, creating a premium launch experience.",
+    inputs:"Pre-booked customer list, Event flow",
+    outputs:"Engaged customers, captured moments",
+    checklist:["Influencer introduced to customers","Selfie sessions conducted","Customer interactions documented","Event atmosphere managed"]
+  },
+  {
+    id:14, name:"Cake Cutting", owner:"Branch Marketing Executive",
+    purpose:"Ceremonial cake-cutting with influencer and customers — key content creation moment.",
+    inputs:"Branded cake, Photographer, Customers",
+    outputs:"Cake-cutting photos and videos",
+    checklist:["Branded cake in position","Photographer in place","Customers gathered","Ceremony executed","Content captured"]
+  },
+  {
+    id:15, name:"Mobile Handover", owner:"Branch Marketing Executive + KAM",
+    purpose:"Formal handover of Vivo smartphones to pre-booked customers — premium brand moment.",
+    inputs:"Pre-booked customer list, Devices, Gift packaging",
+    outputs:"Handover photos, customer satisfaction",
+    checklist:["Devices prepared","Gift packaging ready","Handover order confirmed","Photographer capturing","Customer receipt confirmed"]
+  },
+  {
+    id:16, name:"Photography", owner:"Branch Marketing Executive + Vendor",
+    purpose:"Capture high-quality photos of the entire event for campaign reports and social media use.",
+    inputs:"Event moments, Photographer",
+    outputs:"High-quality event photo album",
+    checklist:["All key moments captured","Group photos taken","Store branding in frame","Influencer shots captured","Photos backed up"]
+  },
+  {
+    id:17, name:"Reels Shooting", owner:"Vendor / Agency",
+    purpose:"Shoot high-quality reels content in required aspect ratio (9:16) for social media upload.",
+    inputs:"Event execution, Storyboard/brief, Equipment",
+    outputs:"Raw reels footage, edited reels",
+    checklist:["Shot in 9:16 aspect ratio","Reels brief followed","Multiple takes captured","Background audio managed","Footage delivered to editor"]
+  },
+  {
+    id:18, name:"Social Media Upload", owner:"PR Executive + Influencer",
+    purpose:"Influencer posts agreed content on their social media channels within committed timelines.",
+    inputs:"Edited reels, Caption guidelines, Hashtags",
+    outputs:"Live social media posts with engagement",
+    checklist:["Post uploaded within timeline","Vivo tagged correctly","Agreed hashtags used","Story and reel posted","Links shared with Offline Executive"]
+  },
+  {
+    id:19, name:"Campaign Closure", owner:"Offline Executive",
+    purpose:"Compile all reports, content, invoices, and data to formally close the campaign.",
+    inputs:"Photos, Videos, Social links, Invoices, Feedback",
+    outputs:"Campaign closure report, all deliverables submitted",
+    checklist:["All photos received","All videos received","Social media links collected","Vendor invoice submitted","Campaign report filed","Feedback documented"]
+  }
+];
+
+const rolesData = [
+  {
+    name:"Offline Executive – Marcom",
+    dept:"Marketing Communication",
+    icon:"briefcase",
+    color:"linear-gradient(135deg,#415FFF,#6B7CFF)",
+    responsibilities:[
+      "Act as the overall owner and coordinator of the Influencer Store Launch activity.",
+      "Coordinate with the PR Executive, TN Designer, BME, KAM, and Vendor/Agency to ensure seamless execution.",
+      "Review and verify all pre-event arrangements before the event day.",
+      "Coordinate with the PR Executive to review and finalize the most suitable influencer.",
+      "Communicate the finalized influencer details, event schedule, and arrival time to all stakeholders.",
+      "Ensure all promotion materials and operational arrangements are completed as planned.",
+      "Monitor the complete event execution and resolve any operational issues.",
+      "Ensure the activity is executed as per the approved campaign plan and brand guidelines.",
+      "Collect execution reports, photographs, videos, and feedback for campaign closure."
+    ]
+  },
+  {
+    name:"PR Executive – Marcom",
+    dept:"Marketing Communication",
+    icon:"megaphone",
+    color:"linear-gradient(135deg,#00C2FF,#0099cc)",
+    responsibilities:[
+      "Source suitable influencers based on campaign objectives and target audience.",
+      "Evaluate influencer profiles and share the list with agreed deliverables to the Offline Executive.",
+      "Ensure the influencer understands the event flow, deliverables, and content requirements.",
+      "Coordinate directly with the selected influencer regarding availability and briefing.",
+      "Coordinate the influencer's travel, arrival, and participation on event day.",
+      "Manage influencer queries and provide continuous updates regarding the activity.",
+      "Ensure agreed social media deliverables are completed within the committed timeline.",
+      "Submit post-campaign influencer content links to the Offline Executive."
+    ]
+  },
+  {
+    name:"TN Designer",
+    dept:"Creative / Design",
+    icon:"palette",
+    color:"linear-gradient(135deg,#7C3AED,#9f6ef5)",
+    responsibilities:[
+      "Design all campaign creatives and share across branches.",
+      "Create invitation creatives, social media assets, and store branding designs as per Vivo brand guidelines.",
+      "Prepare print-ready artwork for standees, backdrop, and cakes.",
+      "Coordinate with the Offline Executive for approvals and revisions.",
+      "Deliver all finalized creative files within the defined timelines.",
+      "Support last-minute design modifications whenever required."
+    ]
+  },
+  {
+    name:"Branch Marketing Executive (BME)",
+    dept:"Field / Branch Operations",
+    icon:"map-pin",
+    color:"linear-gradient(135deg,#10B981,#059669)",
+    responsibilities:[
+      "Coordinate with the store team for Store Launch preparation.",
+      "Ensure all branding materials are installed before the influencer arrives.",
+      "Verify store readiness: backdrop, lighting, sound system, cake arrangement, and customer seating.",
+      "Ensure pre-booked customers are informed about the event timing.",
+      "Welcome the influencer upon arrival and assist throughout the event.",
+      "Ensure smooth execution of customer engagement activities, cake cutting, mobile handover, and selfie sessions.",
+      "Capture photographs and videos.",
+      "Submit execution updates and event photographs to the Offline Executive."
+    ]
+  },
+  {
+    name:"Key Account Manager (KAM)",
+    dept:"Trade / Key Accounts",
+    icon:"handshake",
+    color:"linear-gradient(135deg,#F59E0B,#d97706)",
+    responsibilities:[
+      "Coordinate with the respective trade partner for event approval and execution.",
+      "Obtain all required approvals from trade management — Message/Mail Communication Mandatory.",
+      "Ensure the store management is informed about the event schedule and responsibilities.",
+      "Coordinate with the Branch Marketing Executive for operational support.",
+      "Resolve any trade-related concerns before and during the event.",
+      "Ensure the trade partner extends full support for successful event execution.",
+      "Share event feedback and observations after completion."
+    ]
+  },
+  {
+    name:"Vendor / Agency",
+    dept:"External / Production",
+    icon:"camera",
+    color:"linear-gradient(135deg,#64748B,#475569)",
+    responsibilities:[
+      "Coordinate with the Branch Marketing Executive for all execution requirements.",
+      "Be available throughout the event and shoot the entire event.",
+      "Shoot in the required reels aspect ratio (9:16) and deliver the final video to the Offline Executive.",
+      "Submit final videos and GST invoices within the agreed timeline to the Offline Executive."
+    ]
+  }
+];
+
+const timelineData = [
+  { icon:"lightbulb", label:"Planning", sub:"Campaign brief & objectives", phase:"Week -4" },
+  { icon:"user-check", label:"Influencer Finalization", sub:"Profile sourcing & approval", phase:"Week -3" },
+  { icon:"image", label:"Creative Approval", sub:"Designs & branding assets", phase:"Week -2" },
+  { icon:"shopping-bag", label:"Store Branding", sub:"Materials printed & dispatched", phase:"Week -1" },
+  { icon:"package", label:"Store Preparation", sub:"Setup & readiness check", phase:"Day -1" },
+  { icon:"star", label:"Launch Day", sub:"Event execution", phase:"Day 0" },
+  { icon:"camera", label:"Content Collection", sub:"Photos, reels & social posts", phase:"Day +1" },
+  { icon:"check-circle", label:"Campaign Closure", sub:"Report & deliverables submitted", phase:"Week +1" }
+];
+
+const checklistData = [
+  { label:"Trade Approval", sub:"KAM confirmation received", icon:"shield-check" },
+  { label:"Influencer Confirmed", sub:"Briefed & availability locked", icon:"user-check" },
+  { label:"Store Branding", sub:"All materials installed", icon:"layout" },
+  { label:"Backdrop Ready", sub:"Installed & verified", icon:"image" },
+  { label:"Cake Ordered", sub:"Branded cake confirmed", icon:"gift" },
+  { label:"Sound Ready", sub:"System tested at venue", icon:"volume-2" },
+  { label:"Lighting Ready", sub:"Setup & ambience checked", icon:"sun" },
+  { label:"Photography Ready", sub:"Photographer confirmed", icon:"camera" },
+  { label:"Product Ready", sub:"Devices for handover prepared", icon:"smartphone" },
+  { label:"Customers Informed", sub:"Pre-booked customer outreach", icon:"users" },
+  { label:"Selfie Zone Ready", sub:"Branded zone set up", icon:"aperture" },
+  { label:"Social Media Deliverables", sub:"Post plan & captions ready", icon:"share-2" },
+  { label:"Campaign Report", sub:"Template ready for closure", icon:"file-text" }
+];
+
+const workflowData = [
+  { name:"Offline Executive", role:"Initiates & coordinates the campaign", icon:"briefcase", color:"#415FFF" },
+  { name:"PR Executive", role:"Influencer shortlist & evaluation", icon:"megaphone", color:"#00C2FF" },
+  { name:"Marketing Manager", role:"Management approval sign-off", icon:"award", color:"#7C3AED" },
+  { name:"Trade Partner (KAM)", role:"Trade confirmation & store approval", icon:"handshake", color:"#F59E0B" },
+  { name:"Branch Marketing Executive", role:"On-ground coordination & readiness", icon:"map-pin", color:"#10B981" },
+  { name:"Vendor / Agency", role:"Creative delivery & production", icon:"camera", color:"#64748B" },
+  { name:"Execution", role:"Live event — Launch Day", icon:"zap", color:"#EF4444" }
+];
+
+const docsData = [
+  { name:"Campaign Approval", status:"required", icon:"file-check" },
+  { name:"Trade Approval", status:"required", icon:"shield-check" },
+  { name:"Creative Approval", status:"required", icon:"image" },
+  { name:"Influencer Agreement", status:"required", icon:"file-pen" },
+  { name:"GST Invoice", status:"required", icon:"receipt" },
+  { name:"Event Photographs", status:"evidence", icon:"camera" },
+  { name:"Event Videos & Reels", status:"evidence", icon:"video" },
+  { name:"Social Media Links", status:"evidence", icon:"share-2" },
+  { name:"Campaign Report", status:"evidence", icon:"bar-chart-2" }
+];
+
+const dosData = [
+  "Always obtain written/message approval from the trade partner before the event.",
+  "Brief the influencer thoroughly with event flow, arrival time, and content requirements.",
+  "Ensure branding is installed at least 2 hours before the influencer arrives.",
+  "Keep pre-booked customers informed about the event schedule and venue.",
+  "Have a dedicated photographer/videographer from start to finish.",
+  "Ensure the cake has Vivo branding as per the design approved by the Designer.",
+  "Collect all post-event content within 24 hours of the launch.",
+  "Submit all deliverables and reports within agreed timelines."
+];
+
+const dontsData = [
+  "Never proceed without formal trade partner approval — this is mandatory.",
+  "Do not select an influencer without management sign-off and internal review.",
+  "Avoid last-minute branding installations — always complete setup the day before.",
+  "Do not allow the influencer to post content before the official launch time.",
+  "Never skip the pre-event store readiness checklist.",
+  "Do not use influencer content without ensuring Vivo is tagged correctly.",
+  "Do not close the campaign without collecting all invoices and deliverables."
+];
+
+const contactsData = [
+  { name:"Offline Executive", dept:"Marcom", resp:"Overall campaign owner & coordinator", color:"#415FFF", initials:"OE" },
+  { name:"PR Executive", dept:"Marcom", resp:"Influencer management & social deliverables", color:"#00C2FF", initials:"PR" },
+  { name:"TN Designer", dept:"Creative", resp:"All creative assets & branding design", color:"#7C3AED", initials:"TD" },
+  { name:"Branch Marketing Executive", dept:"Field Ops", resp:"On-ground execution & store readiness", color:"#10B981", initials:"BME" },
+  { name:"Key Account Manager", dept:"Trade", resp:"Trade approvals & partner coordination", color:"#F59E0B", initials:"KAM" },
+  { name:"Vendor / Agency", dept:"External", resp:"Videography, reels & production", color:"#64748B", initials:"VA" }
+];
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+  lucide.createIcons();
+  renderProcessFlow();
+  renderRoles();
+  renderBestPractices();
+  renderContacts();
+  initScrollProgress();
+  initBackTop();
+  initScrollSpy();
+  animateCompletionBars();
+});
+
+// ===== PROCESS FLOW =====
+function renderProcessFlow() {
+  const container = document.getElementById('process-flow');
+  let html = '<div class="process-center-line"></div>';
+  processSteps.forEach((step, i) => {
+    const isLeft = i % 2 === 0;
+    const card = `<div class="process-card" id="card-${step.id}" style="text-align:${isLeft?'right':'left'}">
+      <div class="process-num">Step ${String(step.id).padStart(2,'0')}</div>
+      <div class="process-name">${step.name}</div>
+      <div class="process-owner">${step.owner}</div>
+    </div>`;
+    const dot = `<div class="process-col-center">
+      <div class="process-dot" id="dot-${step.id}">${step.id}</div>
+    </div>`;
+    const empty = '<div class="process-col-empty"></div>';
+    html += `<div class="process-row" onclick="openPanel(${step.id})" id="node-${step.id}">
+      ${isLeft ? card + dot + empty : empty + dot + card}
+    </div>`;
+  });
+  container.innerHTML = html;
+  lucide.createIcons();
+}
+
+function openPanel(id) {
+  const step = processSteps.find(s => s.id === id);
+  if(!step) return;
+
+  document.getElementById('panel-badge').textContent = `Step ${String(id).padStart(2,'0')}`;
+  document.getElementById('panel-title').textContent = step.name;
+  document.getElementById('panel-purpose').textContent = step.purpose;
+
+  const ownerEl = document.getElementById('panel-owner');
+  ownerEl.innerHTML = `<span class="panel-tag"><i data-lucide="user" style="width:11px;height:11px;margin-right:4px"></i>${step.owner}</span>`;
+
+  document.getElementById('panel-inputs').textContent = step.inputs;
+  document.getElementById('panel-outputs').textContent = step.outputs;
+
+  const checkEl = document.getElementById('panel-checklist');
+  checkEl.innerHTML = step.checklist.map(c => `
+    <div class="panel-check-item">
+      <div class="panel-check-icon"><i data-lucide="check" style="width:11px;height:11px"></i></div>
+      <span>${c}</span>
+    </div>
+  `).join('');
+
+  // Highlight active node
+  document.querySelectorAll('.process-dot').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.process-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('dot-'+id)?.classList.add('active');
+  document.getElementById('card-'+id)?.classList.add('active');
+
+  document.getElementById('side-panel').classList.add('open');
+  document.getElementById('overlay').classList.add('visible');
+  lucide.createIcons();
+}
+
+function closePanel() {
+  document.getElementById('side-panel').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+  document.querySelectorAll('.process-dot').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.process-card').forEach(c => c.classList.remove('active'));
+}
+
+// ===== ROLES =====
+function renderRoles() {
+  const container = document.getElementById('roles-accordion');
+  container.innerHTML = rolesData.map((role, i) => `
+    <div class="accordion-item" id="acc-${i}">
+      <div class="accordion-header" onclick="toggleAccordion(${i})">
+        <div class="accordion-avatar" style="background:${role.color}">
+          <i data-lucide="${role.icon}" style="width:20px;height:20px;color:white"></i>
+        </div>
+        <div>
+          <div class="accordion-name">${role.name}</div>
+          <div class="accordion-role">${role.dept}</div>
+        </div>
+        <div class="accordion-chevron">
+          <i data-lucide="chevron-down" style="width:18px;height:18px"></i>
+        </div>
+      </div>
+      <div class="accordion-body">
+        <div class="resp-list">
+          ${role.responsibilities.map(r => `
+            <div class="resp-item">
+              <div class="resp-icon"><i data-lucide="check" style="width:12px;height:12px"></i></div>
+              <span>${r}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function toggleAccordion(i) {
+  const item = document.getElementById('acc-'+i);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(a => a.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ===== TIMELINE =====
+function renderTimeline() {
+  const container = document.getElementById('timeline-items');
+  container.innerHTML = timelineData.map((t,i) => `
+    <div class="timeline-item">
+      <div class="timeline-dot">
+        <i data-lucide="${t.icon}" style="width:18px;height:18px"></i>
+      </div>
+      <div class="timeline-label">${t.label}</div>
+      <div class="timeline-sub">${t.sub}</div>
+      <div class="timeline-phase">${t.phase}</div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// ===== CHECKLIST =====
+let checkState = {};
+function renderChecklist() {
+  const container = document.getElementById('checklist-items');
+  container.innerHTML = checklistData.map((item,i) => `
+    <div class="checklist-card" id="check-${i}" onclick="toggleCheck(${i})">
+      <div class="check-box" id="chk-${i}">
+        <i data-lucide="check" style="width:14px;height:14px"></i>
+      </div>
+      <div>
+        <div class="check-label">${item.label}</div>
+        <div class="check-sub">${item.sub}</div>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+  updateChecklistProgress();
+}
+function toggleCheck(i) {
+  checkState[i] = !checkState[i];
+  const card = document.getElementById('check-'+i);
+  const box = document.getElementById('chk-'+i);
+  if(checkState[i]) { card.classList.add('checked'); box.style.display='flex'; }
+  else { card.classList.remove('checked'); }
+  updateChecklistProgress();
+}
+function updateChecklistProgress() {
+  const done = Object.values(checkState).filter(Boolean).length;
+  const total = checklistData.length;
+  document.getElementById('checklist-count').textContent = `${done} / ${total} Complete`;
+  document.getElementById('checklist-bar').style.width = `${(done/total)*100}%`;
+}
+function resetChecklist() {
+  checkState = {};
+  document.querySelectorAll('.checklist-card').forEach(c => c.classList.remove('checked'));
+  updateChecklistProgress();
+}
+
+// ===== WORKFLOW =====
+function renderWorkflow() {
+  const container = document.getElementById('workflow-items');
+  container.innerHTML = workflowData.map((item, i) => `
+    <div class="workflow-item">
+      <div class="workflow-node">
+        <div class="workflow-icon" style="background:${item.color}22">
+          <i data-lucide="${item.icon}" style="width:20px;height:20px;color:${item.color}"></i>
+        </div>
+        <div>
+          <div class="workflow-name">${item.name}</div>
+          <div class="workflow-role">${item.role}</div>
+        </div>
+        ${i < workflowData.length - 1 ? `<div style="margin-left:auto;padding:3px 8px;border-radius:6px;background:${item.color}15;color:${item.color};font-size:11px;font-weight:700">Approves ↓</div>` : '<div style="margin-left:auto;padding:3px 8px;border-radius:6px;background:#EF444415;color:#EF4444;font-size:11px;font-weight:700">🚀 Launch</div>'}
+      </div>
+      ${i < workflowData.length - 1 ? `
+        <div class="workflow-arrow">
+          <div class="workflow-arrow-line"></div>
+          <i data-lucide="chevron-down" style="width:16px;height:16px;color:var(--primary);opacity:0.4"></i>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// ===== DOCUMENTS =====
+function renderDocuments() {
+  const container = document.getElementById('docs-items');
+  container.innerHTML = docsData.map(doc => `
+    <div class="doc-card">
+      <div class="doc-icon"><i data-lucide="${doc.icon}" style="width:22px;height:22px"></i></div>
+      <div>
+        <div class="doc-name">${doc.name}</div>
+      </div>
+      <span class="doc-status ${doc.status}">${doc.status === 'required' ? '📋 Required' : '📎 Evidence'}</span>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// ===== BEST PRACTICES =====
+function renderBestPractices() {
+  document.getElementById('dos-list').innerHTML = dosData.map(d => `
+    <div class="bp-item">
+      <div class="bp-dot">✓</div>
+      <span>${d}</span>
+    </div>
+  `).join('');
+  document.getElementById('donts-list').innerHTML = dontsData.map(d => `
+    <div class="bp-item">
+      <div class="bp-dot">✗</div>
+      <span>${d}</span>
+    </div>
+  `).join('');
+}
+
+// ===== CONTACTS =====
+function renderContacts() {
+  const container = document.getElementById('contacts-items');
+  container.innerHTML = contactsData.map(c => `
+    <div class="contact-card">
+      <div class="contact-avatar" style="background:${c.color}">${c.initials}</div>
+      <div class="contact-name">${c.name}</div>
+      <div class="contact-dept">${c.dept}</div>
+      <div class="contact-resp">${c.resp}</div>
+      <div class="contact-info">
+        <i data-lucide="phone" style="width:13px;height:13px"></i>
+        Contact details available on request
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+// ===== SCROLL PROGRESS =====
+function initScrollProgress() {
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('scroll-progress').style.width = pct + '%';
+  });
+}
+
+// ===== BACK TO TOP =====
+function initBackTop() {
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 400) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+}
+
+// ===== COUNTERS =====
+function initCounters() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        let start = 0;
+        const step = () => {
+          start += Math.ceil(target / 30);
+          if(start >= target) { el.textContent = target; return; }
+          el.textContent = start;
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+}
+
+// ===== COMPLETION BARS =====
+function animateCompletionBars() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const fill = entry.target.querySelector('.completion-fill');
+        if(fill) {
+          const w = fill.dataset.width || 100;
+          setTimeout(() => { fill.style.width = w + '%'; }, 200);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.completion-bar').forEach(el => observer.observe(el));
+}
+
+// ===== SCROLL SPY =====
+function initScrollSpy() {
+  const sections = document.querySelectorAll('section[id]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        document.querySelectorAll('.nav-item').forEach(item => {
+          item.classList.remove('active');
+          if(item.getAttribute('href') === '#' + entry.target.id) {
+            item.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+}
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('revealed');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.animate-in').forEach(el => revealObserver.observe(el));
+});
+
+// ===== SEARCH =====
+function handleSearch(query) {
+  if(!query.trim()) {
+    clearHighlights();
+    return;
+  }
+  clearHighlights();
+  const q = query.toLowerCase();
+  const sections = [
+    { id:'overview', keywords:['overview','purpose','objective','impact','outcome'] },
+    { id:'process', keywords:['process','flow','step','campaign','influencer','launch','approval'] },
+    { id:'people', keywords:['people','stakeholder','executive','designer','vendor','kam'] },
+    { id:'roles', keywords:['roles','responsibilities','coordinate','manage','deliver'] },
+    { id:'timeline', keywords:['timeline','week','planning','creative','closure'] },
+    { id:'checklist', keywords:['checklist','ready','confirmed','branding','cake','sound','lighting'] },
+    { id:'workflow', keywords:['workflow','approval','manager','trade'] },
+    { id:'documents', keywords:['document','invoice','gst','report','photo','video'] },
+    { id:'bestpractices', keywords:['best','practice','dos','donts','avoid'] },
+    { id:'contacts', keywords:['contact','phone','email','matrix'] }
+  ];
+  for(const s of sections) {
+    if(s.keywords.some(k => k.includes(q) || q.includes(k))) {
+      const el = document.getElementById(s.id);
+      if(el) { el.scrollIntoView({ behavior:'smooth', block:'start' }); break; }
+    }
+  }
+}
+function clearHighlights() {}
+
+// ===== THEME =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.dataset.theme === 'dark';
+  html.dataset.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-label').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+  const icon = document.getElementById('theme-icon');
+  icon.setAttribute('data-lucide', isDark ? 'moon' : 'sun');
+  lucide.createIcons();
+}
+
+// ===== NAV =====
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('sidebar').classList.remove('mobile-open');
+}
+function toggleMobileNav() {
+  document.getElementById('sidebar').classList.toggle('mobile-open');
+}
+
+// ===== PDF EXPORT =====
+function exportPDF() {
+  window.print();
+}
+
+// ===== FULLSCREEN =====
+function toggleFullscreen() {
+  const isFs = document.body.classList.contains('fullscreen-mode');
+  if (!isFs) {
+    document.body.classList.add('fullscreen-mode');
+    document.getElementById('fullscreen-icon').setAttribute('data-lucide', 'minimize');
+    document.getElementById('fullscreen-btn').childNodes[2].textContent = ' Exit Fullscreen';
+    document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(()=>{});
+  } else {
+    document.body.classList.remove('fullscreen-mode');
+    document.getElementById('fullscreen-icon').setAttribute('data-lucide', 'maximize');
+    document.getElementById('fullscreen-btn').childNodes[2].textContent = ' Fullscreen';
+    document.fullscreenElement && document.exitFullscreen && document.exitFullscreen().catch(()=>{});
+  }
+  lucide.createIcons();
+}
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && document.body.classList.contains('fullscreen-mode')) {
+    document.body.classList.remove('fullscreen-mode');
+    document.getElementById('fullscreen-icon').setAttribute('data-lucide', 'maximize');
+    document.getElementById('fullscreen-btn').childNodes[2].textContent = ' Fullscreen';
+    lucide.createIcons();
+  }
+});
+
+// ===== KEYBOARD SHORTCUT =====
+document.addEventListener('keydown', (e) => {
+  if((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('search-input').focus();
+  }
+  if(e.key === 'Escape') closePanel();
+});
+
+</script>
+
+</body>
+</html>
